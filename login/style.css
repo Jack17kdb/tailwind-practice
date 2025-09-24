@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #0a0a0a;
+  }
+}
+
+@layer utilities {
+  .bg-color {
+    background-color: var(--color-primary);
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  @keyframes slide-in-up {
+    from {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  .animate-slide-in-up {
+    animation: slide-in-up 1s ease-out forwards;
+  }
+  .animate-fade-in {
+    animation: fade-in 2s ease-in-out forwards;
+  }
+  .animate-slide-in-left {
+    animation: slide-in-left 1.5s ease-out forwards;
+  }
+  .center-div {
+    @apply flex items-center justify-center;
+  }
+  .header {
+    @apply mt-4 bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-center text-3xl font-bold text-transparent drop-shadow-lg;
+  }
+  .p {
+    @apply mt-4 text-lg leading-relaxed text-gray-600;
+  }
+  .button {
+    @apply mt-4 cursor-pointer rounded-lg bg-gradient-to-r from-gray-500 to-gray-700 px-4 py-2 font-semibold transition hover:scale-105 hover:bg-gradient-to-r hover:from-gray-700 hover:to-gray-500 active:scale-95;
+  }
+  .label {
+    @apply mt-2 block text-sm font-medium text-gray-700;
+  }
+  .input {
+    @apply w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none;
+  }
+  .div {
+    @apply flex h-60 w-80 flex-col items-center justify-center overflow-hidden rounded-2xl bg-white bg-gradient-to-r from-purple-500 to-pink-500 p-6 shadow-lg transition hover:scale-105 hover:shadow-xl;
+  }
+}
+
+@theme {
+  /* ... */
+}
